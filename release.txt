@@ -1,0 +1,18 @@
+app Purrcast: Weather & Outfits (6827140340)
+event capy-launch PAST badge=SPECIAL_EVENT publish 2026-11-12T23:54:00Z start 2026-11-12T23:54:00Z end 2026-12-13T15:00:00Z territories 173
+event capy-launch-2 PUBLISHED badge=SPECIAL_EVENT publish 2026-12-23T15:00:00Z start 2026-12-23T15:00:00Z end 2027-01-23T15:00:00Z territories 173
+  de-DE: Launch-Geschenk: Capybara | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  en-US: Launch Gift: Capybara | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  es-ES: Lanzamiento: Capibara gratis | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  es-MX: Lanzamiento: Capibara gratis | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  fr-CA: Lancement : Capybara offert | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  fr-FR: Lancement : Capybara offert | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  id: Hadiah Peluncuran: Kapibara | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  it: Lancio: Capibara in regalo | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  ja: リリース記念カピバラプレゼント | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  ko: 출시 기념 카피바라 선물 | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  pt-BR: Lançamento: Capivara grátis | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  pt-PT: Lançamento: Capivara grátis | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  ru: Подарок к запуску: Капибара | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  zh-Hans: 上线纪念：水豚礼物 | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
+  zh-Hant: 上架紀念：水豚禮物 | pictures EVENT_DETAILS_PAGE:COMPLETE, EVENT_CARD:COMPLETE
