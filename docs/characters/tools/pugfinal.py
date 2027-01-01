@@ -155,20 +155,18 @@ def build(od):
                 f = np.clip(plum / np.median(plum), 0.55, 1.35)[:, None]
                 crgb[paw] = np.clip(gl[None, :] * f, 0, 255).astype(int)
         crgb, cal = outline(crgb, cal)
-        # shaft in front of the face: from just above the head top down to the neck (the paw below is the picture's own)
+        # shaft in front of the face, from under the canopy down to the neck (the paw below is the picture's own)
         x0 = int(round(sx - 6))
-        col = cal[:, x0:x0 + 12].any(1)
-        top_here = int(np.where(col)[0].min()) if col.any() else 150
-        shaft = (XX >= x0) & (XX < x0 + 12) & (YY >= top_here - 14) & (YY < neck + 6)
+        shaft = (XX >= x0) & (XX < x0 + 12) & (YY >= CAN_BOTTOM - 30) & (YY < neck + 6)
         crgb[shaft & ((XX < x0 + 3) | (XX >= x0 + 9))] = INK
         crgb[shaft & (XX >= x0 + 3) & (XX < x0 + 6)] = (214, 218, 228)
         crgb[shaft & (XX >= x0 + 6) & (XX < x0 + 9)] = (160, 166, 184)
         cal |= shaft
-        # the app's canopy at its usual place (x 0-391, nothing cut off), BEHIND the pug: front open, back covered
+        # the app's canopy at its usual place (x 0-391, y 5-185: nothing cut off), over the head and hat tops like the
+        # cats' (the head and hat go in under it), its rim above the eyes so the face stays open
         dx = dy = 0
-        ca = CAN_A & ~cal
-        crgb[ca] = CANOPY[..., :3][ca]
-        cal |= ca
+        crgb[CAN_A] = CANOPY[..., :3][CAN_A]
+        cal |= CAN_A
         im = to_img(crgb, cal)
         im.save(f'{od}/pug-stand-{k}-umbrella.png')
         sheets['umbrella'].alpha_composite(im, ((k % 5) * 480, (k // 5) * 560))
