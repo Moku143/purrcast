@@ -1718,3 +1718,23 @@ Redraw this picture as a clean, sharp, high-resolution version of EXACTLY the sa
 - 6번 뒤 "오늘 한도를 모두 사용 … 내일 AM 12:07에 다시 생성" → 멈춤. 하루 5장.
 - 결과 → `bichon/arm/arm-{K}.png` (원본 크기로 키움) + `arm-{K}-capture.png` (뷰어 510×677), 확인 `arm-2-6-check.png`.
 - 남음: 우산 팔 7~14, 0·1(왼손 소품), 잠금 15장.
+
+## 2027-01-01 16:2x · 동물 30마리 시트 (Higgsfield) → 비숑·퍼그 코드로 따라 그리기
+- 주인: 코드로 도형을 짜서 그린 비숑·퍼그(16:1x 시도) "별론데" → "힉스로 한 장에 30마리 동물들 넣고 한 장 뽑아봐 이미지 넣어서 그걸 보고 따라그려보자".
+  (11-17 메모의 "Higgsfield 쓰지 않음"보다 이번 지시가 우선.)
+- Higgsfield `generate_image` · model auto → nano_banana_3 · 1:1 · 4k · thinking high · job `47f3e87e-cdc4-4541-b95c-01c4d7043990`
+  · 첨부(image_references) = 앱 그림 cat·abys·brit·capy `stand-2-none` 네 장을 나란히 붙인 것 (1920×470, 배경 #EEF1F6).
+- 결과 4096×4096, 30마리 전부 순서대로, 흰 반팔 + 남색 반바지 → `animals/h1-sheet30.png` (256색으로 줄인 것; 원본 18 MB).
+  차이: 외곽선이 앱 그림보다 가늘고 색이 섞임(회색·갈색), 머리가 조금 더 큼.
+- 따라 그리기 = `tools/tracefig.py` (시트에서 한 마리씩 덩어리로 찾아 → 120×140 칸(4px)에 칸마다 가운데 색 → 18색으로 줄임 → 아주 어두운 칸과
+  가는 선은 남색 → 바깥에 고른 남색 외곽선 2칸, 발끝 y=555, 가운데 정렬). `python3 tracefig.py h1-sheet30.png COL ROW OUT 96`
+  → `animals/h1-trace-bichon.png` (0,0), `animals/h1-trace-pug.png` (1,0), 비교 `animals/h1-trace-vs-family.png`. 주인 확인 대기.
+
+```
+A character sprite sheet of 30 cute chibi animal characters in a neat grid of 6 columns and 5 rows, drawn in EXACTLY the pixel-art style of the attached reference image (four app characters: an orange cat, a grey tabby cat, a round British shorthair cat and a capybara): the same crisp pixel size, the same thick dark-navy outline of even width all the way round, the same soft rounded shapes and flat colour fills with one soft shadow tone, the same big head (about 45% of the height), big round dark shiny eyes with a small white highlight, a small short body, short legs with light feet and two small toe lines, arms hanging at the sides. Every animal stands upright facing the viewer in the same pose and at the same size, feet on the same baseline in its cell, all wearing the same plain white crew-neck T-shirt and plain navy-blue shorts, nothing in the hands. Plain flat light grey-blue background (#EEF1F6), generous even spacing so no figures touch, no text, no labels, no numbers, no borders or grid lines.
+Row 1: Bichon Frise (round fluffy white cotton-ball head, black button eyes and black nose), Pug (fawn fur, black mask muzzle, small black folded ears, forehead wrinkles), Shiba Inu, Pembroke Welsh Corgi, Golden Retriever, Maltese.
+Row 2: Toy Poodle, Dachshund, Samoyed, Pomeranian, French Bulldog, Beagle.
+Row 3: Siberian Husky, white rabbit, golden hamster, red panda, raccoon, red fox.
+Row 4: giant panda, koala, penguin, polar bear, brown bear, sea otter.
+Row 5: hedgehog, fluffy white sheep, pink piglet, tiger, lion, yellow duckling.
+```
