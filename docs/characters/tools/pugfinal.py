@@ -59,6 +59,23 @@ def outline(rgb, al, r=4):
     return rgb, al | ring
 
 
+def is_fur(rgb):
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    lum = rgb @ np.array([0.299, 0.587, 0.114])
+    return (r > g) & (g > b) & (r - b > 45) & (r - b < 125) & (g - b > 15) & (lum > 135)
+
+
+GLOVE_STAGES = {11, 12, 13, 14}       # checked by eye on the plain pictures: 11 brown, 12 and 13 dark brown, 14 red
+
+
+def glove_colours(rgb, al):
+    """glove colour from the viewer-right hand (it hangs at the side in both pictures)."""
+    hand = al & (XX > 328) & (YY > 395) & (YY < 495) & (rgb.max(-1) > 60)
+    ybot = np.where(hand.any(1))[0].max()
+    tip = hand & (YY > ybot - 20) & ~is_fur(rgb)
+    return np.median(rgb[tip], 0)
+
+
 def to_img(rgb, al):
     return Image.fromarray(np.dstack([rgb.astype(np.uint8), (al * 255).astype(np.uint8)]), 'RGBA')
 
@@ -82,6 +99,12 @@ def build(od):
         ax = T2.legs_cx(m) + sl[1].start
         rgb, al = warp(a1, sl, m, s, ax, foot)
         rgb = flatten(rgb, al)
+        if k == 4:     # stray red on the right paw tip of stage 4 (a slip in the sheet) -> fur
+            tips = al & ((XX < 152) | (XX > 328)) & (YY > 400) & (YY < 495)
+            red = tips & (rgb[..., 0] > 140) & (rgb[..., 0] - rgb[..., 1] > 55) & (rgb[..., 0] - rgb[..., 2] > 55)
+            if red.any():
+                f = (rgb[red] @ np.array([0.299, 0.587, 0.114])) / 120.0
+                rgb[red] = np.clip(np.array([226, 196, 156])[None] * np.clip(f, 0.7, 1.1)[:, None], 0, 255).astype(int)
         rgbo, alo = outline(rgb, al)
         im = to_img(rgbo, alo)
         im.save(f'{od}/pug-stand-{k}-none.png')
@@ -114,28 +137,37 @@ def build(od):
         if n > 1:
             sz = ndi.sum(cal, lab, range(1, n + 1))
             cal = lab == (1 + int(np.argmax(sz)))
+        # both gloves: if the plain picture's hand wears one, the raised paw gets it too
+        gl = glove_colours(rgb, al) if k in GLOVE_STAGES else None
+        if gl is not None:
+            cand = cal & R & is_fur(crgb) & (np.abs(XX - sx) < 42) & (YY > neck - 4) & (YY < neck + 110)
+            lab, n = ndi.label(cand)
+            paw = np.zeros_like(cand)
+            near_shaft = (np.abs(XX - sx) < 10)
+            for i in range(1, n + 1):
+                c = lab == i
+                cy = np.where(c)[0].mean()
+                if 150 <= c.sum() <= 3500 and cy > neck + 18 and (c & ndi.binary_dilation(near_shaft, iterations=6)).any():
+                    paw |= c
+            if paw.any():
+                # the glove colour, shaded like the paw was: brightness relative to the paw's middle
+                plum = crgb[paw] @ np.array([0.299, 0.587, 0.114])
+                f = np.clip(plum / np.median(plum), 0.55, 1.35)[:, None]
+                crgb[paw] = np.clip(gl[None, :] * f, 0, 255).astype(int)
         crgb, cal = outline(crgb, cal)
-        # shaft in front of the face, from the canopy down to the neck (the paw and the rest come from the umbrella picture)
-        top_fig = np.where(cal.any(1))[0].min()
-        cb = int(np.clip(top_fig + 30, 150, CAN_BOTTOM))
-        dy = cb - CAN_BOTTOM
+        # shaft in front of the face: from just above the head top down to the neck (the paw below is the picture's own)
         x0 = int(round(sx - 6))
-        shaft = (XX >= x0) & (XX < x0 + 12) & (YY >= cb - 10) & (YY < neck + 6)
+        col = cal[:, x0:x0 + 12].any(1)
+        top_here = int(np.where(col)[0].min()) if col.any() else 150
+        shaft = (XX >= x0) & (XX < x0 + 12) & (YY >= top_here - 14) & (YY < neck + 6)
         crgb[shaft & ((XX < x0 + 3) | (XX >= x0 + 9))] = INK
         crgb[shaft & (XX >= x0 + 3) & (XX < x0 + 6)] = (214, 218, 228)
         crgb[shaft & (XX >= x0 + 6) & (XX < x0 + 9)] = (160, 166, 184)
         cal |= shaft
-        # the app's canopy, knob over the shaft
-        dx = int(round(sx - KNOB_X))
-        can = np.roll(np.roll(CANOPY, dy, 0), dx, 1)
-        if dx > 0:
-            can[:, :dx] = 0
-        elif dx < 0:
-            can[:, dx:] = 0
-        if dy < 0:
-            can[dy:, :] = 0
-        ca = can[..., 3] > 0
-        crgb[ca] = can[..., :3][ca]
+        # the app's canopy at its usual place (x 0-391, nothing cut off), BEHIND the pug: front open, back covered
+        dx = dy = 0
+        ca = CAN_A & ~cal
+        crgb[ca] = CANOPY[..., :3][ca]
         cal |= ca
         im = to_img(crgb, cal)
         im.save(f'{od}/pug-stand-{k}-umbrella.png')
