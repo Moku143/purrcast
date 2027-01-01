@@ -1738,3 +1738,13 @@ Row 3: Siberian Husky, white rabbit, golden hamster, red panda, raccoon, red fox
 Row 4: giant panda, koala, penguin, polar bear, brown bear, sea otter.
 Row 5: hedgehog, fluffy white sheep, pink piglet, tiger, lion, yellow duckling.
 ```
+
+## 2027-01-01 16:2x~16:3x · 주인: "좀만 더 귀엽게, 지금 비율이 얼굴이 좀 더 크다 조금만 줄여주고" → 30마리 시트 다시 (Higgsfield, 같은 설정: auto → nano_banana_3 · 1:1 · 4k · thinking high)
+- h2 job `41ac4e4f-d78c-4920-8f79-79c40f20a5df` · 첨부 = 앱 4마리 + h1 시트 · "같은 30마리 그대로, 더 귀엽게(볼 빨갛게 포함) + 머리 40%" →
+  h1을 거의 그대로 베낌: 볼터치만 생기고 머리 크기 그대로. 안 씀.
+- h3 job `db7ba90b-c845-4e46-8082-3e576b11e412` · 첨부 = 앱 4마리만 · 새로 그리기, 머리 ≈ 40%·셔츠보다 넓지 않게 → 머리 작아짐(몸·다리가 보임), 볼터치 남음.
+- 주인(16:30): "연지로 귀엽게 하는게 아닌데" → 볼터치 빼기.
+- h4 job `8afb1b59-2228-4357-907e-ca9622a3ca02` · 첨부 = 앱 4마리 + h3 시트 · "h3 비율·크기 그대로, 볼터치 전부 없애기, 귀여움은 모양으로만
+  (더 둥글고 단순하게, 눈 크게·조금 낮게, 작은 입, 통통한 몸, 짧은 다리)" → 볼터치 없음, 머리 h3 크기, 30마리 순서 그대로 → `animals/h4-sheet30.png`.
+- 따라 그리기: `tracefig.py h4-sheet30 0 0 / 1 0`, 높이 100칸, 선 찾기 LINE_D 45 · LINE_F 0.3 (h4는 털 무늬가 많아 35·0.15면 점이 많음)
+  → `animals/h4-trace-bichon.png`, `animals/h4-trace-pug.png`, 비교 `animals/h4-trace-vs-family.png`. 주인 확인 대기.
