@@ -1756,3 +1756,17 @@ Row 5: hedgehog, fluffy white sheep, pink piglet, tiger, lion, yellow duckling.
   칸 단위로 칠함(15단계 종류 표 그대로). 우산 = 보는 쪽 왼팔을 지우고 들어 올린 팔·주먹을 그림 + 막대(턱 아래~주먹 아래) +
   고양이 공용 캐노피(`tools/cat_canopy.py` 하늘색 #6FB7EA → `pug/canopy-sky.png`, 꼭지 x 195.5).
 - 결과 `pug/code-v1/pug-stand-{0..14}-{none|umbrella}.png` (480×560), 한눈에 `sheet-outfits.png`, `sheet-umbrella.png`. 주인 확인 대기.
+
+## 2027-01-01 18:3x · pug · 주인: "너무 못그렸는데 기존 이미지 분석을 좀 해봐 우산 비율이랑 1픽셀씩 따서 옷도 모자도"
+- 분석 (앱 그림, 480×560):
+  - 앱 그림은 4px 칸이 아니라 1px 단위(경계가 칸에 안 맞음, 한 장 255색). 16:4x 코드 그림(4px 칸)은 그래서 뭉툭했음.
+  - 머리 폭(귀 포함): cat 196 · abys 187 · brit 240 · capy 244. 머리 높이 ≈ 186~190. 목(가장 좁은 줄) y 320~343.
+    따라 그린 퍼그는 폭 300·높이 200 → 머리가 너무 컸음.
+  - 우산: 캐노피는 넷 다 같은 그림, x 0~391(폭 392), 위 y 5~8, 아래 y 172~179, 머리 꼭대기보다 21~27px 아래까지 덮음(모자 단계는 더 위).
+    캐노피 폭 = 머리 폭 × 1.6(capy·brit)~2.0(cat). 막대 x ≈ 175~180(고양이), 192(capy). 주먹 y ≈ 340~440 가슴 앞.
+- 그림: `tools/pugswap.py` — capy `stand-K-none/umbrella` 30장을 그대로 쓰고(몸·옷·모자·우산 1px 그대로), capy 머리만 퍼그 머리로 바꿈.
+  퍼그 머리 = h4 시트 원본에서 잘라(`pug/pug-head-hi.png`) 높이 190px로 줄여 capy 턱선(y 342)·머리 가운데에 맞춤 + 바깥 남색 선 4px.
+  모자·후드·캐노피(머리 위로 그려진 것)는 capy 그림에서 그대로 가져와 퍼그 머리 위에 얹음. 손·다리·발의 capy 털색 → 퍼그 황갈색.
+  우산 막대는 퍼그 눈을 가려서 머리 뒤로 보냄.
+- 결과 `pug/swap-v1/pug-stand-{0..14}-{none|umbrella}.png`, `sheet-outfits.png`, `sheet-umbrella.png`.
+  옷·모자·우산 색은 지금 capy 것 그대로(같은 단계 옷이 capy와 겹침) — 퍼그 고유 옷·색으로 바꿀지는 주인 확인 대기.
