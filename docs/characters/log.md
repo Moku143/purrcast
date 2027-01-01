@@ -1770,3 +1770,12 @@ Row 5: hedgehog, fluffy white sheep, pink piglet, tiger, lion, yellow duckling.
   우산 막대는 퍼그 눈을 가려서 머리 뒤로 보냄.
 - 결과 `pug/swap-v1/pug-stand-{0..14}-{none|umbrella}.png`, `sheet-outfits.png`, `sheet-umbrella.png`.
   옷·모자·우산 색은 지금 capy 것 그대로(같은 단계 옷이 capy와 겹침) — 퍼그 고유 옷·색으로 바꿀지는 주인 확인 대기.
+
+## 2027-01-01 19:xx · pug · 주인: "자연스럽게 그려야지 옷도 다르게 우산도 앞으로 지나갈텐데 너무 부자연스러워"
+- 물어봄(그리는 방법) → 주인: "너가 직접 그릴 수 있으면 좋은데 한방에 뽑기가 가능하면 상관없는데".
+- 새 크레딧 안 씀. 16:38·16:40에 이미 뽑아 둔 퍼그 시트 두 장을 씀(퍼그 고유 옷 15벌 `pug/pug-outfits-v1.png`, 같은 15벌 팔 든 우산 `pug/pug-umb-v1.png`).
+- `tools/pugfinal.py`: 시트의 한 마리씩 → 480×560, 1px(칸 없음), 줄마다 같은 크기(모자 없는 단계 키 405px), 발끝 y 555, 다리 가운데 x 240,
+  96색, 바깥 남색 선 4px. 우산 = 옷 그림 + 목 아래 왼쪽만 우산 그림(든 팔·주먹·막대) + 막대는 얼굴 앞으로(캐노피 ~ 목) +
+  앱 공용 캐노피(하늘색, 꼭지를 막대 위, 모자 위 30px 겹침 — 고양이들과 같은 비율). 두 시트는 한 마리씩 1~2px 안에서 겹침(확인함).
+- 결과 `pug/fit-v1/pug-stand-{0..14}-{none|umbrella}.png`, `sheet-outfits.png`, `sheet-umbrella.png`.
+- 같은 단계 겹침: 3 파란 깅엄 셔츠(brit 3), 8 트렌치코트(cat 8), 10 빨간 타탄 코트(brit 10) — 주인 확인 대기.
